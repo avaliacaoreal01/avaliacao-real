@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avaliação Real — Avaliações de Produtos Unificadas por EAN-13</title>
+  <style>
+    :root {
+      --maroon: #780000;
+      --crimson: #C1121F;
+      --cream: #FDF0D5;
+      --cream-soft: #FFFBF2;
+      --navy: #003049;
+      --steel: #669BBC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--cream-soft);
+      color: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(135deg, #001D2E 0%, var(--navy) 65%, #0B4666 100%);
+      color: #fff;
+      border-bottom: 4px solid var(--crimson);
+      padding: 48px 20px 56px;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--crimson);
+      color: var(--cream);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    .brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-name span { color: var(--cream); }
+    .badge {
+      display: inline-block;
+      background: rgba(253, 240, 213, 0.14);
+      border: 1px solid rgba(253, 240, 213, 0.3);
+      color: var(--cream);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      line-height: 1.15;
+      font-weight: 800;
+      max-width: 720px;
+    }
+    h1 span {
+      color: var(--cream);
+      text-decoration: underline;
+      text-decoration-color: var(--crimson);
+      text-underline-offset: 6px;
+    }
+    header p {
+      margin-top: 16px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(253, 240, 213, 0.88);
+      max-width: 680px;
+    }
+    main {
+      flex: 1;
+      padding: 40px 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid rgba(102, 155, 188, 0.35);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 48, 73, 0.05);
+    }
+    .card h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(0, 48, 73, 0.78);
+    }
+    .stores {
+      margin-top: 28px;
+      background: var(--cream);
+      border: 1px solid rgba(193, 18, 31, 0.25);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .stores h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--maroon);
+      margin-bottom: 12px;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      background: #fff;
+      border: 1px solid rgba(0, 48, 73, 0.15);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+    footer {
+      background: var(--navy);
+      color: var(--steel);
+      text-align: center;
+      padding: 22px 20px;
+      font-size: 13px;
+    }
+    footer strong { color: var(--cream); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo">★</div>
+        <div class="brand-name">Avaliação <span>Real</span></div>
+      </div>
+      <div>
+        <span class="badge">Unificação oficial por código de barras EAN-13 (GTIN)</span>
+      </div>
+      <h1>A <span>Avaliação Real</span> de cada produto, somando as principais lojas do Brasil.</h1>
+      <p>
+        Compilamos notas, distribuição de estrelas e opiniões verificadas pelo mesmo código EAN-13
+        para revelar a avaliação verdadeira de cada produto antes da sua compra.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="grid">
+        <div class="card">
+          <h2>Nota Real Ponderada</h2>
+          <p>Calculada pelo volume real de compradores em cada loja, evitando distorções por amostras pequenas.</p>
+        </div>
+        <div class="card">
+          <h2>Comparativo por Varejista</h2>
+          <p>Visualize lado a lado como o mesmo código EAN-13 é avaliado em cada grande loja do Brasil.</p>
+        </div>
+        <div class="card">
+          <h2>Canal de Ofertas Verificadas</h2>
+          <p>Ofertas selecionadas já acompanhadas da nota real dos compradores para decisões mais seguras.</p>
+        </div>
+      </div>
+
+      <div class="stores">
+        <h3>Principais varejistas monitoradas</h3>
+        <div class="pills">
+          <span class="pill">Americanas.com</span>
+          <span class="pill">Casas Bahia</span>
+          <span class="pill">Magazine Luiza</span>
+          <span class="pill">Amazon</span>
+          <span class="pill">Mercado Livre</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <strong>Avaliação Real</strong> · Inteligência de Avaliações por EAN-13
+  </footer>
+</body>
+</html>
