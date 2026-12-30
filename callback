@@ -1,1 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Callback OAuth — Avaliação Real</title>
+  <style>
+    :root {
+      --maroon: #780000;
+      --crimson: #C1121F;
+      --cream: #FDF0D5;
+      --cream-soft: #FFFBF2;
+      --navy: #003049;
+      --steel: #669BBC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--cream-soft);
+      color: var(--navy);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .box {
+      width: 100%;
+      max-width: 580px;
+      background: #fff;
+      border: 1px solid rgba(102, 155, 188, 0.4);
+      border-top: 5px solid var(--crimson);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 0 12px 32px rgba(0, 48, 73, 0.08);
+    }
+    .tag {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--cream);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(0, 48, 73, 0.78);
+    }
+    .code-wrap {
+      margin-top: 20px;
+      background: var(--cream);
+      border: 1px solid rgba(193, 18, 31, 0.3);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .code-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin-bottom: 6px;
+    }
+    code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      word-break: break-all;
+    }
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button, a.btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--crimson);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--maroon); }
+    .btn-secondary {
+      background: var(--navy);
+      color: var(--cream);
+    }
+    .error-box {
+      margin-top: 20px;
+      background: #FEF2F2;
+      border: 1px solid var(--crimson);
+      color: var(--maroon);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 14px;
+    }
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <span class="tag">Avaliação Real · OAuth 2.0</span>
+    <h1 id="title">Retorno de Autorização</h1>
+    <p id="subtitle">Verificando parâmetros recebidos na URL...</p>
+
+    <div id="codeSection" style="display:none;">
+      <div class="code-wrap">
+        <div class="code-label">Código de autorização (code)</div>
+        <code id="codeValue"></code>
+      </div>
+      <div class="actions">
+        <button id="copyBtn" class="btn-primary" type="button">Copiar código</button>
+        <a href="../" class="btn btn-secondary">Voltar ao Avaliação Real</a>
+      </div>
+      <div id="copyStatus" class="status"></div>
+    </div>
+
+    <div id="errorSection" class="error-box" style="display:none;"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const error = params.get("error");
+    const errorDesc = params.get("error_description");
+
+    const titleEl = document.getElementById("title");
+    const subtitleEl = document.getElementById("subtitle");
+    const codeSection = document.getElementById("codeSection");
+    const codeValue = document.getElementById("codeValue");
+    const errorSection = document.getElementById("errorSection");
+    const copyBtn = document.getElementById("copyBtn");
+    const copyStatus = document.getElementById("copyStatus");
+
+    if (code) {
+      titleEl.textContent = "Autorização recebida com sucesso!";
+      subtitleEl.textContent =
+        "Copie o código abaixo e use-o para gerar seu access_token e refresh_token no bot Avaliação Real.";
+      codeValue.textContent = code;
+      codeSection.style.display = "block";
+
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(code);
+          copyStatus.textContent = "✓ Código copiado para a área de transferência!";
+        } catch {
+          copyStatus.textContent = "Selecione e copie o código manualmente acima.";
+        }
+      });
+    } else if (error) {
+      titleEl.textContent = "Autorização não concluída";
+      subtitleEl.textContent = "A plataforma retornou um erro durante o fluxo OAuth.";
+      errorSection.textContent = errorDesc ? `${error}: ${errorDesc}` : error;
+      errorSection.style.display = "block";
+    } else {
+      titleEl.textContent = "Endpoint de Callback ativo";
+      subtitleEl.textContent =
+        "Esta URL está pronta para ser configurada como URI de Redirect no Mercado Livre Developers. Quando você autorizar o aplicativo, o parâmetro ?code= aparecerá automaticamente aqui.";
+    }
+  </script>
+</body>
+</html>
 
